@@ -1,0 +1,6 @@
+<ComponentSchema packageName="com.iwsdk.components">
+  <Component name="ExplodeSFX" description="EliCS component: ExplodeSFX">
+    <Vector3Attribute name="position" defaultValue="0f, 0f, 0f"/>
+    <FloatAttribute name="force" defaultValue="0.5f"/>
+  </Component>
+</ComponentSchema>

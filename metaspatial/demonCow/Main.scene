@@ -1,0 +1,980 @@
+entities:
+  com.meta.models.Scene:
+    - components:
+        com.meta.components.Name:
+          {}
+        com.meta.components.Scene:
+          nodes:
+            - ref:Armature
+      tag: Scene
+  com.meta.models.SceneNode:
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: Armature
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.707106829
+            - 0.707106829
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 0.00999999978
+            - 0.00999999978
+            - 0.00999999978
+          componentVersion: 1
+          children:
+            - ref:Cube.001
+            - ref:mixamorigHips
+        com.meta.components.Visibility:
+          visible: true
+      tag: Armature
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Hips
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.707106769
+            - -0.707106769
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 1
+          translation:
+            - 0
+            - 31.1671753
+            - -1009.59576
+          componentVersion: 1
+          children:
+            - ref:mixamorigSpine
+            - ref:mixamorigLeftUpLeg
+            - ref:mixamorigRightUpLeg
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigHips
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: Cube.001
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 0
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 1
+          componentVersion: 1
+          skin: ref:Armature1
+        com.meta.components.SceneNodeMesh:
+          mesh: ref:Cube.002
+        com.meta.components.Visibility:
+          visible: true
+      tag: Cube.001
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftToeBase
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.876264572
+            - 0.38651818
+            - -0.263218194
+            - 0.116104856
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.99999994
+            - 1
+          translation:
+            - -1.00135803e-05
+            - 212.273911
+            - 1.43051147e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftToe_End
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftToeBase
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Spine2
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 2.468005e-08
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 0.99999994
+          translation:
+            - 0
+            - 154.328751
+            - 5.24520874e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigNeck
+            - ref:mixamorigLeftShoulder
+            - ref:mixamorigRightShoulder
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigSpine2
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightToeBase
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.883946598
+            - 0.37533775
+            - 0.2566742
+            - -0.108987913
+          rotation.format: Quaternion
+          scale:
+            - 1.00000012
+            - 1
+            - 0.99999994
+          translation:
+            - -2.00271606e-05
+            - 217.623001
+            - 6.49690628e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightToe_End
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightToeBase
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightHand
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.991176963
+            - 0.13224858
+            - -0.00117233885
+            - -0.00878665969
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 0.99999994
+            - 1
+          translation:
+            - -4.76837158e-07
+            - 148.643646
+            - 8.82148743e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightHandIndex1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightHand
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftArm
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.994869292
+            - -0.0537845828
+            - -0.00462572882
+            - 0.0855625272
+          rotation.format: Quaternion
+          scale:
+            - 1.00000012
+            - 1.00000024
+            - 1
+          translation:
+            - 8.82148743e-06
+            - 295.336517
+            - -7.96318054e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftForeArm
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftArm
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftHandIndex3
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - -2.63098582e-06
+            - 6.30505326e-07
+            - -5.89829779e-06
+          rotation.format: Quaternion
+          scale:
+            - 1.00000012
+            - 1.00000024
+            - 1.00000012
+          translation:
+            - -3.44179916
+            - 9.62752151
+            - -4.60834694
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftHandIndex4
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftHandIndex3
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightHandIndex4
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 5.86733293e-08
+            - 9.31322575e-10
+            - -6.51925802e-09
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.99999994
+            - 0.99999994
+          translation:
+            - -0.573539734
+            - 3.26292706
+            - -7.9868288
+          componentVersion: 1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightHandIndex4
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftUpLeg
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.0851509348
+            - -0.0100697046
+            - -0.117000036
+            - -0.989423513
+          rotation.format: Quaternion
+          scale:
+            - 1.00000072
+            - 1
+            - 1.00000119
+          translation:
+            - 224.63884
+            - -64.314209
+            - -4.16113377
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftLeg
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftUpLeg
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Spine
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.999910414
+            - 0.0133872228
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 0.99999994
+          translation:
+            - 0
+            - 115.7052
+            - 3.0987711
+          componentVersion: 1
+          children:
+            - ref:mixamorigSpine1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigSpine
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightUpLeg
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.0853047445
+            - -0.0098186871
+            - 0.113915995
+            - 0.989772618
+          rotation.format: Quaternion
+          scale:
+            - 1.0000006
+            - 1.00000024
+            - 1.00000095
+          translation:
+            - -224.63884
+            - -64.314209
+            - -1.38522255
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightLeg
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightUpLeg
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Spine1
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 2.04890966e-08
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 0.99999994
+          translation:
+            - 0
+            - 135.037582
+            - -2.86102295e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigSpine2
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigSpine1
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftLeg
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.952293813
+            - -0.270535737
+            - 0.135857716
+            - 0.0385956913
+          rotation.format: Quaternion
+          scale:
+            - 0.999999821
+            - 1
+            - 0.999999881
+          translation:
+            - 1.71661377e-05
+            - 450.056244
+            - -2.20999354e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftFoot
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftLeg
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightLeg
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.950734019
+            - -0.278210938
+            - -0.13125658
+            - -0.0384093635
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 0.99999994
+            - 0.999999821
+          translation:
+            - -3.33786011e-06
+            - 449.412567
+            - -1.94610911e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightFoot
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightLeg
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftFoot
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.83255136
+            - 0.541514218
+            - 0.097833395
+            - -0.0636336207
+          rotation.format: Quaternion
+          scale:
+            - 1.00000012
+            - 1
+            - 0.99999994
+          translation:
+            - -6.58035278e-05
+            - 337.490173
+            - -8.20159912e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftToeBase
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftFoot
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightFoot
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.82143271
+            - 0.559821606
+            - -0.0899467468
+            - 0.0613004304
+          rotation.format: Quaternion
+          scale:
+            - 1.00000012
+            - 0.999999821
+            - 0.99999994
+          translation:
+            - 4.57763672e-05
+            - 339.973083
+            - -3.43322754e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightToeBase
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightFoot
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightShoulder
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.458514094
+            - 0.541349649
+            - -0.4555206
+            - 0.537779152
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 0.999999881
+            - 0.99999994
+          translation:
+            - -143.852051
+            - 149.551285
+            - 0.952844143
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightArm
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightShoulder
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftShoulder
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.457529783
+            - 0.540224612
+            - 0.456449002
+            - -0.538960278
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 0.99999994
+          translation:
+            - 143.852051
+            - 149.534775
+            - 0.336770535
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftArm
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftShoulder
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Neck
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.999910414
+            - -0.0133872665
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.99999994
+            - 0.999999881
+          translation:
+            - 0
+            - 173.61969
+            - -2.38418579e-06
+          componentVersion: 1
+          children:
+            - ref:mixamorigHead
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigNeck
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightArm
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.995663404
+            - -0.0537571684
+            - 0.0040933108
+            - -0.0758142546
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 1
+          translation:
+            - 2.38418579e-06
+            - 295.336456
+            - -4.19616699e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightForeArm
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightArm
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:Head
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 1.42062562e-09
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.99999994
+            - 0.99999994
+          translation:
+            - 0
+            - 75.8979492
+            - -20.7048149
+          componentVersion: 1
+          children:
+            - ref:mixamorigHeadTop_End
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigHead
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftToe_End
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 4.42378223e-09
+            - 2.79760599e-07
+            - -1.90455467e-07
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 1.00000012
+            - 0.999999881
+          translation:
+            - 3.0040741e-05
+            - 98.6035767
+            - -6.67572021e-06
+          componentVersion: 1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftToe_End
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightToe_End
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - -5.3551048e-09
+            - -2.61119567e-07
+            - 1.49011612e-07
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 1
+          translation:
+            - -2.33650208e-05
+            - 99.7070389
+            - -1.04904175e-05
+          componentVersion: 1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightToe_End
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightForeArm
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.989999056
+            - -0.140389889
+            - -0.00194823416
+            - 0.0137389787
+          rotation.format: Quaternion
+          scale:
+            - 0.999999881
+            - 1
+            - 0.99999994
+          translation:
+            - -1.6450882e-05
+            - 264.178619
+            - -1.69277191e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightHand
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightForeArm
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftForeArm
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.989546061
+            - -0.140560851
+            - 0.00453794701
+            - -0.0319466107
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1.00000012
+            - 1.00000024
+          translation:
+            - -2.14576721e-06
+            - 264.845215
+            - 6.76512718e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftHand
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftForeArm
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:HeadTop_End
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 1.77635705e-15
+            - 0
+            - 0
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.999999821
+            - 0.99999994
+          translation:
+            - 0
+            - 647.63916
+            - -176.674805
+          componentVersion: 1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigHeadTop_End
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftHand
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.998109281
+            - 0.0608043447
+            - -0.000546275114
+            - -0.00896578468
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.999999762
+            - 0.999999881
+          translation:
+            - 3.57627869e-06
+            - 148.274796
+            - -3.86238098e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftHandIndex1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftHand
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightHandIndex3
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 2.86148861e-06
+            - -1.18277967e-07
+            - -5.77419996e-08
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1
+            - 1
+          translation:
+            - 2.82176208
+            - 26.2752438
+            - -6.18082047
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightHandIndex4
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightHandIndex3
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightHandIndex1
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.0339415371
+            - 0.0267522503
+            - 0.784640491
+            - -0.618442953
+          rotation.format: Quaternion
+          scale:
+            - 0.999999821
+            - 0.999999881
+            - 0.999999821
+          translation:
+            - 1.04904175e-05
+            - 42.3554115
+            - -6.36577606e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightHandIndex2
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightHandIndex1
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftHandIndex1
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 0.193236381
+            - 0.109589577
+            - -0.848117113
+            - 0.480985641
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 1.00000048
+            - 1.00000012
+          translation:
+            - -5.00679016e-06
+            - 53.5158157
+            - -5.04255295e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftHandIndex2
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftHandIndex1
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:RightHandIndex2
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - -3.18931461e-06
+            - 2.37487292e-08
+            - 8.2701456e-07
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 0.999999821
+            - 0.99999994
+          translation:
+            - 7.62939453e-06
+            - 29.6482124
+            - -8.58306885e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigRightHandIndex3
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigRightHandIndex2
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftHandIndex2
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 8.87457463e-06
+            - -3.25962901e-08
+            - 1.0313468e-05
+          rotation.format: Quaternion
+          scale:
+            - 1
+            - 0.999999821
+            - 0.99999994
+          translation:
+            - 1.90734863e-05
+            - 17.7787819
+            - 6.86645508e-05
+          componentVersion: 1
+          children:
+            - ref:mixamorigLeftHandIndex3
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftHandIndex2
+    - components:
+        com.meta.components.Animatable:
+          {}
+        com.meta.components.Name:
+          name: mixamorig:LeftHandIndex4
+        com.meta.components.PointerNodeInverseComponent:
+          {}
+        com.meta.components.SceneNode:
+          rotation.data:
+            - 1
+            - 1.15484013e-07
+            - 9.31322797e-10
+            - 4.88944396e-09
+          rotation.format: Quaternion
+          scale:
+            - 0.99999994
+            - 0.99999994
+            - 0.99999994
+          translation:
+            - 2.04710007
+            - 1.74835205
+            - -2.90158081
+          componentVersion: 1
+        com.meta.components.Visibility:
+          visible: true
+      tag: mixamorigLeftHandIndex4
+metadata:
+  version: 1.35

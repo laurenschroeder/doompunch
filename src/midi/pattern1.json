@@ -1,0 +1,312 @@
+{
+  "header": {
+    "keySignatures": [],
+    "meta": [
+      "https://tonejs.github.io/Midi/"
+    ],
+    "name": "pattern1",
+    "ppq": 96,
+    "tempos": [
+      {
+        "bpm": 130.00013000013,
+        "ticks": 0
+      }
+    ],
+    "timeSignatures": [
+      {
+        "ticks": 0,
+        "timeSignature": [
+          4,
+          4
+        ],
+        "measures": 0
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "channel": 0,
+      "controlChanges": {},
+      "pitchBends": [],
+      "instrument": {
+        "family": "piano",
+        "number": 0,
+        "name": "acoustic grand piano"
+      },
+      "name": "Magical 8bit Plug 2 1",
+      "notes": [
+        {
+          "duration": 0.9230759999999999,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 0,
+          "time": 0,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.2307689999999999,
+          "durationTicks": 48,
+          "midi": 74,
+          "name": "D5",
+          "ticks": 192,
+          "time": 0.9230759999999999,
+          "velocity": 0.5984251968503937
+        },
+        {
+          "duration": 0.230769,
+          "durationTicks": 48,
+          "midi": 72,
+          "name": "C5",
+          "ticks": 288,
+          "time": 1.3846139999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.230769,
+          "durationTicks": 48,
+          "midi": 64,
+          "name": "E4",
+          "ticks": 336,
+          "time": 1.6153829999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.9230759999999998,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 384,
+          "time": 1.8461519999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.230769,
+          "durationTicks": 48,
+          "midi": 64,
+          "name": "E4",
+          "ticks": 720,
+          "time": 3.4615349999999996,
+          "velocity": 0.5354330708661418
+        },
+        {
+          "duration": 0.9230759999999996,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 768,
+          "time": 3.6923039999999996,
+          "velocity": 0.7007874015748031
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 74,
+          "name": "D5",
+          "ticks": 960,
+          "time": 4.615379999999999,
+          "velocity": 0.5196850393700787
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 72,
+          "name": "C5",
+          "ticks": 1056,
+          "time": 5.076917999999999,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.23076899999999956,
+          "durationTicks": 48,
+          "midi": 64,
+          "name": "E4",
+          "ticks": 1104,
+          "time": 5.307687,
+          "velocity": 0.6141732283464567
+        },
+        {
+          "duration": 0.923076,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 1152,
+          "time": 5.538455999999999,
+          "velocity": 0.6299212598425197
+        },
+        {
+          "duration": 0.23076899999999956,
+          "durationTicks": 48,
+          "midi": 59,
+          "name": "B3",
+          "ticks": 1488,
+          "time": 7.153839,
+          "velocity": 0.5669291338582677
+        },
+        {
+          "duration": 0.9230759999999991,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 1536,
+          "time": 7.384607999999999,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 74,
+          "name": "D5",
+          "ticks": 1728,
+          "time": 8.307683999999998,
+          "velocity": 0.6141732283464567
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 72,
+          "name": "C5",
+          "ticks": 1824,
+          "time": 8.769222,
+          "velocity": 0.6141732283464567
+        },
+        {
+          "duration": 0.23076899999999867,
+          "durationTicks": 48,
+          "midi": 64,
+          "name": "E4",
+          "ticks": 1872,
+          "time": 8.999991,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.923076,
+          "durationTicks": 192,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 1920,
+          "time": 9.230759999999998,
+          "velocity": 0.7401574803149606
+        },
+        {
+          "duration": 0.4615379999999991,
+          "durationTicks": 96,
+          "midi": 60,
+          "name": "C4",
+          "ticks": 2208,
+          "time": 10.615374,
+          "velocity": 0.3700787401574803
+        },
+        {
+          "duration": 0.4615380000000009,
+          "durationTicks": 96,
+          "midi": 57,
+          "name": "A3",
+          "ticks": 2304,
+          "time": 11.076911999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.4615380000000009,
+          "durationTicks": 96,
+          "midi": 62,
+          "name": "D4",
+          "ticks": 2496,
+          "time": 11.999987999999998,
+          "velocity": 0.5433070866141733
+        },
+        {
+          "duration": 0.23076899999999867,
+          "durationTicks": 48,
+          "midi": 71,
+          "name": "B4",
+          "ticks": 2592,
+          "time": 12.461526,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 69,
+          "name": "A4",
+          "ticks": 2640,
+          "time": 12.692294999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.6923069999999996,
+          "durationTicks": 144,
+          "midi": 66,
+          "name": "F#4",
+          "ticks": 2688,
+          "time": 12.923063999999998,
+          "velocity": 0.6771653543307087
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 67,
+          "name": "G4",
+          "ticks": 2832,
+          "time": 13.615370999999998,
+          "velocity": 0.6456692913385826
+        },
+        {
+          "duration": 0.11538449999999933,
+          "durationTicks": 24,
+          "midi": 74,
+          "name": "D5",
+          "ticks": 2880,
+          "time": 13.846139999999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.11538450000000111,
+          "durationTicks": 24,
+          "midi": 76,
+          "name": "E5",
+          "ticks": 2904,
+          "time": 13.961524499999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.11538449999999933,
+          "durationTicks": 24,
+          "midi": 78,
+          "name": "F#5",
+          "ticks": 2928,
+          "time": 14.076908999999999,
+          "velocity": 0.7086614173228346
+        },
+        {
+          "duration": 0.11538450000000111,
+          "durationTicks": 24,
+          "midi": 79,
+          "name": "G5",
+          "ticks": 2952,
+          "time": 14.192293499999998,
+          "velocity": 0.7874015748031497
+        },
+        {
+          "duration": 0.23076899999999867,
+          "durationTicks": 48,
+          "midi": 81,
+          "name": "A5",
+          "ticks": 2976,
+          "time": 14.307678,
+          "velocity": 0.5590551181102362
+        },
+        {
+          "duration": 0.23076900000000045,
+          "durationTicks": 48,
+          "midi": 83,
+          "name": "B5",
+          "ticks": 3024,
+          "time": 14.538446999999998,
+          "velocity": 0.7874015748031497
+        }
+      ],
+      "endOfTrackTicks": 3072
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+    "header": {
+        "keySignatures": [],
+        "meta": [],
+        "name": "",
+        "ppq": 96,
+        "tempos": [
+            {
+                "bpm": 130.00013000013,
+                "ticks": 0
+            }
+        ],
+        "timeSignatures": [
+            {
+                "ticks": 0,
+                "timeSignature": [
+                    4,
+                    4
+                ],
+                "measures": 0
+            }
+        ]
+    },
+    "tracks": [
+        {
+            "channel": 0,
+            "controlChanges": {},
+            "pitchBends": [],
+            "instrument": {
+                "family": "piano",
+                "number": 0,
+                "name": "acoustic grand piano"
+            },
+            "name": "FLEX Bass 1",
+            "notes": [
+                {
+                    "duration": 0.23076899999999997,
+                    "durationTicks": 48,
+                    "midi": 55,
+                    "name": "G3",
+                    "ticks": 0,
+                    "time": 0,
+                    "velocity": 0.7874015748031497
+                },
+                {
+                    "duration": 0.23076899999999995,
+                    "durationTicks": 48,
+                    "midi": 55,
+                    "name": "G3",
+                    "ticks": 96,
+                    "time": 0.46153799999999995,
+                    "velocity": 0.7874015748031497
+                },
+                {
+                    "duration": 0.5769224999999999,
+                    "durationTicks": 120,
+                    "midi": 52,
+                    "name": "E3",
+                    "ticks": 192,
+                    "time": 0.9230759999999999,
+                    "velocity": 0.7874015748031497
+                },
+                {
+                    "duration": 0.230769,
+                    "durationTicks": 48,
+                    "midi": 48,
+                    "name": "C3",
+                    "ticks": 312,
+                    "time": 1.4999984999999998,
+                    "velocity": 0.7874015748031497
+                }
+            ],
+            "endOfTrackTicks": 360
+        }
+    ]
+}

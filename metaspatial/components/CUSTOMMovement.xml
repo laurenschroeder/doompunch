@@ -1,0 +1,5 @@
+<ComponentSchema packageName="com.iwsdk.components">
+  <Component name="Movement" description="EliCS component: Movement">
+    <FloatAttribute name="speed" defaultValue="0f"/>
+  </Component>
+</ComponentSchema>
