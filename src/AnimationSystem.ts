@@ -1,123 +1,152 @@
-import { XRAnchor, Pressed, Interactable, DistanceGrabbable, OneHandGrabbable, createSystem, AssetManager, SRGBColorSpace, MeshBasicMaterial, Mesh, TwoHandsGrabbable } from "@iwsdk/core";
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { AnimationMixer } from 'three';
-import { XRInputManager } from "@iwsdk/xr-input";
+import {
+  createSystem,
+  AssetManager,
+  Interactable,
+  InstancedMesh,
+  Mesh, eq,
+  Types, Entity,
+  TwoHandsGrabbable,
+  OneHandGrabbable,
+} from "@iwsdk/core";
 import * as THREE from "three";
-export class AnimationSystem extends createSystem({}, {}) {
-  mixer: AnimationMixer | null = null;
-  private startSqueeze = false;
+import { AnimationMixer } from "three";
+import { AnimationClip } from "./components/AnimationClip.js";
+
+export class AnimationSystem extends createSystem({
+  animated: { required: [AnimationClip] },
+  idle: { required: [AnimationClip], where: [eq(AnimationClip, 'key', 'idle')], },
+  spell: { required: [AnimationClip], where: [eq(AnimationClip, 'key', 'spell')], },
+
+}, {}) {
+
+  // Track one mixer per wrapper (the ECS-tracked Object3D)
+  private mixers = new Map<Entity, AnimationMixer>();
+  private wrapperMap = new Map<Entity, Entity>();
   init() {
-    //  const loader = new GLTFLoader();
-    const gltf = AssetManager.getGLTF('demon');
-    if (!gltf) {
-      console.error("demon GLTF not found!");
-      return;
-    }
-    // Add the GLTF scene to the world
-    const demonTexture = AssetManager.getTexture('demonSkin');
+    this.queries.spell.subscribe("disqualify", (animEntity) => {
+      console.log("Unsubscribed from spell query");
+    });
+    this.queries.spell.subscribe("qualify", (animEntity) => {
+      console.log("Spell animation triggered!");
 
-    if (!demonTexture) {
-      console.error("Demon texture not found!");
-      return;
-    }
-    demonTexture.flipY = false;
-    demonTexture.colorSpace = SRGBColorSpace;
+      const wrapperEntity = this.wrapperMap.get(animEntity);
+      if (!wrapperEntity) {
+        console.warn("No wrapper entity found for this AnimationClip!");
+        return;
+      }
 
-    const demonMaterial = new MeshBasicMaterial({
-      map: demonTexture,
-      alphaTest: 0.5, // optional
+      const mixer = this.mixers.get(wrapperEntity);
+      if (!mixer) { console.warn("No mixer found for wrapper entity"); return; }
+
+      const gltfName = animEntity.getValue(AnimationClip, "gltfkey");
+      const gltf = AssetManager.getGLTF(gltfName || "");
+      if (!gltf) { console.warn(`GLTF '${gltfName}' not found`); return; }
+
+      // Get idle and spell clips
+      const idleClip = THREE.AnimationClip.findByName(gltf.animations, "idle");
+      const spellClip = THREE.AnimationClip.findByName(gltf.animations, "spell");
+      if (!idleClip || !spellClip) { console.warn("Idle or spell animation not found"); return; }
+
+      // Get or create actions
+      const idleAction = mixer.clipAction(idleClip);
+      idleAction.reset();
+      idleAction.setLoop(THREE.LoopRepeat, Infinity);
+      idleAction.play(); // ensure idle is playing first
+
+      const spellAction = mixer.clipAction(spellClip);
+      spellAction.reset();
+      spellAction.setLoop(THREE.LoopOnce, 1);
+      spellAction.clampWhenFinished = true;
+      spellAction.play(); // start spell so crossfade works
+
+      // Crossfade from idle → spell
+      idleAction.crossFadeTo(spellAction, 0.2, false);
+
+      // After spell duration, crossfade back to idle
+      setTimeout(() => {
+        animEntity.setValue(AnimationClip, "key", "idle");
+
+        // Reuse the same idleAction
+        idleAction.reset();
+        idleAction.setLoop(THREE.LoopRepeat, Infinity);
+        spellAction.crossFadeTo(idleAction, 0.3, false);
+      }, 2100); // adjust to spell duration
     });
 
-    gltf.scene.traverse((child) => {
-      if ((child as Mesh).isMesh) {
-        const mesh = child as Mesh;
-        mesh.material = demonMaterial;
-        mesh.material.needsUpdate = true;
+
+    this.queries.animated.subscribe("qualify", (entity) => {
+
+      const animName = entity.getValue(AnimationClip, "key");
+      const gltfName = entity.getValue(AnimationClip, "gltfkey");
+      if (!gltfName) {
+        console.error("Animation entity missing GLTF key");
+        return;
       }
+      const gltf = AssetManager.getGLTF(gltfName);
+      if (!gltf) {
+        console.error(`GLTF '${gltfName}' not found`);
+        return;
+      }
+
+
+
+      // 🔥 Clone the GLTF per spawn
+
+      const clonedScene = gltf.scene;
+      // Wrap it in a container that ECS will track
+      // const mesh = new Mesh(sharedGeometry, material);
+      //  const inst = new InstancedMesh(sharedGeometry, material, 1);
+      const wrapper = new THREE.Object3D();
+
+      wrapper.add(clonedScene);
+
+      // Random position per demon
+      const randomX = Math.random() * 2 - 1;
+      const randomZ = Math.random() * 2 - 2;
+
+      // Create ECS entity with the wrapper
+      const entityObj = this.world.createTransformEntity(wrapper)
+        .addComponent(Interactable)
+        .addComponent(OneHandGrabbable, {
+          translate: true,
+          rotate: true,
+        });
+
+      // Set position/scale **after entity creation** so ECS doesn’t overwrite
+      console.log('pos', entity.getVectorView(AnimationClip, "position")![0], entity.getVectorView(AnimationClip, "position")![1], entity.getVectorView(AnimationClip, "position")![2]);
+
+      wrapper.position.set(entity.getVectorView(AnimationClip, "position")![0], entity.getVectorView(AnimationClip, "position")![1], entity.getVectorView(AnimationClip, "position")![2]);
+      wrapper.scale.setScalar(0.03);
+
+      // Create an AnimationMixer for this demon
+
+      const mixer = new AnimationMixer(clonedScene);
+
+      // Play the requested animation
+      if (animName) {
+        const clip = THREE.AnimationClip.findByName(gltf.animations, animName);
+        if (clip) {
+          mixer.clipAction(clip).play();
+          console.log(`Playing '${animName}' at (${randomX.toFixed(2)}, 0.5, ${randomZ.toFixed(2)})`);
+        } else {
+          console.warn("Animation not found:", animName);
+        }
+      }
+
+      // Store mixer keyed by wrapper so update() can tick it
+      this.wrapperMap.set(entity, entityObj);
+      this.mixers.set(entityObj, mixer);
     });
 
-    // create mixer and play the first animation
-    this.mixer = new AnimationMixer(gltf.scene);
-    if (gltf.animations.length > 0) {
-      console.log(
-        "Available animations:",
-        gltf.animations.map(a => a.name)
-      );
-      const idleAnim = THREE.AnimationClip.findByName(
-        gltf.animations,
-        "idle" // <-- exact animation name
-      );
-      const magicAnim = THREE.AnimationClip.findByName(
-        gltf.animations,
-        "spell" // <-- exact animation name
-      );
-      if (magicAnim) {
-        console.log("Found magic animation, playing it!");
-        this.mixer.clipAction(magicAnim).play();
-      }
-      console.log("playing demon anim " + gltf.animations[0].name);
-
-    }
-
-    // scale / position
-    gltf.scene.position.set(1, .5, -1);
-    gltf.scene.scale.setScalar(0.02);
-    const box = new THREE.Mesh(
-      new THREE.BoxGeometry(0.3, 0.3, 0.3),
-      new THREE.MeshBasicMaterial({ color: "red" })
-    );
-    const wrapper = new THREE.Object3D();
-    wrapper.add(gltf.scene);
-
-    wrapper.position.set(0, 1.2, -0.5);
-    wrapper.scale.setScalar(0.3);
-
-    const entity = this.world.createTransformEntity(wrapper);
-
-    entity
-      .addComponent(Interactable)
-      //.addComponent(OneHandGrabbable, {
-      //   translate: true,
-      //   rotate: true,
-
-      // })
-      .addComponent(TwoHandsGrabbable, {
-        translate: true,
-        rotate: true,
-        scale: true,
-      })
-    // .addComponent(DistanceGrabbable, {
-    //   translate: true,
-    //   rotate: true,
-    //   scale: true,
-    // })
-    // .addComponent(XRAnchor);
-    return;
-
-    if (this.startSqueeze) {
-      entity.addComponent(XRAnchor);
-    }
-    const xrInput = new XRInputManager({
-      scene: this.world.scene,
-      camera: this.world.camera,
+    // Optional cleanup
+    this.queries.animated.subscribe("disqualify", (entity) => {
+      // If needed, stop mixer and remove from map
     });
-    const pad = xrInput.gamepads.right;
-    if (pad?.getButtonDown('xr-standard-squeeze')) {
-      this.startSqueeze = true;
-    }
-    if (pad?.getButtonUp('xr-standard-squeeze')) {
-      if (this.startSqueeze) {
-        this.startSqueeze = false;
-        console.log("SQUEEZE!");
-        entity.addComponent(XRAnchor)
-      }
-    }
-  };
-
+  }
 
   update(delta: number) {
-    if (this.mixer) {
-      this.mixer.update(delta);
+    for (const mixer of this.mixers.values()) {
+      mixer.update(delta);
     }
   }
 }

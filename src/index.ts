@@ -38,9 +38,17 @@ import { XRInputManager } from '@iwsdk/xr-input';
 import * as THREE from "three";
 import { ExplodeSFX, ExplodeSystem } from "./ExplodeSystem.js";
 import { AnimationSystem } from "./AnimationSystem.js";
+import { AnimationClip } from "./components/AnimationClip.js";
+import { PhoneSystem, PhoneTag } from "./PhoneSystem.js";
+
 const assets: AssetManifest = {
   demon: {
     url: '/gltf/demonCow.glb',
+    type: AssetType.GLTF,
+    priority: 'critical',
+  },
+  demon2: {
+    url: '/gltf/demonCow2.glb',
     type: AssetType.GLTF,
     priority: 'critical',
   },
@@ -120,7 +128,7 @@ World.create(document.getElementById("scene-container") as HTMLDivElement, {
     physics: true,
     sceneUnderstanding: true,
   },
-  level: "./glxf/Composition.glxf",
+  //level: "./glxf/Composition.glxf",
 }).then((world) => {
   const { camera } = world;
   camera.position.set(0, 1, 0.5);
@@ -165,6 +173,7 @@ World.create(document.getElementById("scene-container") as HTMLDivElement, {
   // sphereLEntity.addComponent(LeftHandIndicator);
   // sphereL.position.set(-0.2, 1, -0.5);
   // sphereL.scale.setScalar(0.2);
+
 
   const webxrTexture = AssetManager.getTexture('beepchat1');
   if (!webxrTexture) {
@@ -255,14 +264,18 @@ World.create(document.getElementById("scene-container") as HTMLDivElement, {
     .registerComponent(OneHandGrabbable)
     .registerComponent(Interactable)
     .registerComponent(DistanceGrabbable)
+    .registerComponent(AnimationClip)
+    .registerComponent(PhoneTag)
+
     // .registerComponent(PanelUI)
     // .registerComponent(PanelDocument)
     .registerSystem(AnimationSystem)
+    .registerSystem(PhoneSystem)
     // .registerComponent(GltfAnim)
     .registerSystem(PanelSystem)
     .registerSystem(PunchSystem)
     // .registerSystem(RobotSystem)
-    .registerSystem(PlaneProcessSystem)
+    //.registerSystem(PlaneProcessSystem)
     .registerSystem(FlyingImageSystem)
     .registerSystem(ExplodeSystem)
 
@@ -273,7 +286,14 @@ World.create(document.getElementById("scene-container") as HTMLDivElement, {
         showWireFrame: true, // Show/hide wireframe visualization for detected planes and meshes
       },
     })
-  let lastTime = performance.now();
+
+
+  // Demon is now spawned by PhoneSystem after the phone is punched
+  // world.createEntity()
+  //   .addComponent(AnimationClip, { position: [0, .5, -3], key: "idle", gltfkey: "demon" });
+
+  // world.createEntity()
+  //   .addComponent(AnimationClip, { position: [.5, .5, -1], key: "idle", gltfkey: "demon2" });
 
 
 });

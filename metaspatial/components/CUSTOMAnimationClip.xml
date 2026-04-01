@@ -1,0 +1,7 @@
+<ComponentSchema packageName="com.iwsdk.components">
+  <Component name="AnimationClip" description="EliCS component: AnimationClip">
+    <StringAttribute name="key" defaultValue=""/>
+    <StringAttribute name="gltfkey" defaultValue=""/>
+    <Vector3Attribute name="position" defaultValue="0f, 0f, 0f"/>
+  </Component>
+</ComponentSchema>

@@ -1,0 +1,3 @@
+<ComponentSchema packageName="com.iwsdk.components">
+  <Component name="PhoneTag" description="EliCS component: PhoneTag"/>
+</ComponentSchema>

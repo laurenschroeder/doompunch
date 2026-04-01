@@ -28,6 +28,7 @@ export class PunchSystem extends createSystem({
   rightSphere: { required: [RightHandIndicator] },
   leftSphere: { required: [LeftHandIndicator] },
   anyHand: { required: [PunchAnyHand, Movement], where: [gt(Movement, 'speed', 0)], },
+
 }) {
   public onPunch?: (event: PunchEvent) => void;
   private DEBUG_PUNCH = false;

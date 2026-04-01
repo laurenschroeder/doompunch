@@ -1,4 +1,4 @@
-import { Vector3, BoxGeometry, CanvasTexture, SRGBColorSpace, MeshStandardMaterial, Mesh, PlaneGeometry, SphereGeometry } from "three";
+import { Vector3, BoxGeometry, Mesh, PlaneGeometry } from "three";
 import { createSystem, MeshBasicMaterial, TextureLoader, XRMesh, Transform, createComponent, XRPlane, Entity, Types, eq, ne, lt, le, gt, ge, isin, nin } from "@iwsdk/core";
 import type { StatefulGamepad } from "@iwsdk/xr-input";
 import { XRInputManager } from "@iwsdk/xr-input";
@@ -9,21 +9,30 @@ import { any } from "three/tsl";
 
 import { Movement } from "./components/Movement.js";
 import { BlackCircle } from "./PlaneProcessSystem.js";
+import { AnimationClip } from "./components/AnimationClip.js";
+import { createRandomCard, registeredCardCount } from "./cards/index.js";
+import type { FlyingCardScene } from "./cards/index.js";
+import { wrapWithSocialFrame } from "./cards/SocialFrame.js";
+// Side-effect imports — each file calls registerCard() on load.
+// Add new card files here to make them available.
+import "./cards/WrongIdiotsCard.js";
 
 export class FlyingImageSystem extends createSystem(
   {
     active: { required: [Movement], where: [gt(Movement, 'speed', 0)], },
     inactive: { required: [Movement], where: [eq(Movement, 'speed', 0)], },
     anchors: { required: [BlackCircle] },
+    demons: { required: [AnimationClip] },
+
   },
   {
     poolSize: { type: Types.Int16, default: 20 },
-
+    useCards: { type: Types.Int8, default: 1 }, // 1 = card mode, 0 = reddit mode
   },
 ) {
   timeSinceLastSpawn: number = 0; // TypeScript now knows it exists
   defaultSpeed: number = 0.01; // TypeScript now knows it exists
-  spawnTimeBetwen: number = 2.0; // seconds
+  spawnTimeBetwen: number = 5.0; // seconds
   // spawn scaling / pop-out config
   startScale: number = 0.0002; // very small at spawn
   targetScale: number = 1; // normal display scale
@@ -50,17 +59,9 @@ export class FlyingImageSystem extends createSystem(
           const imageMat = new MeshBasicMaterial({ map: texture, toneMapped: false });
           const imageMesh = new Mesh(imageGeo, imageMat);
 
-          const textTexture = createTextTexture(title);
-          const textGeo = new PlaneGeometry(0.8, 0.25);
-          const textMat = new MeshBasicMaterial({ map: textTexture, transparent: true, toneMapped: false });
-          const textMesh = new Mesh(textGeo, textMat);
+          const framed = wrapWithSocialFrame(imageMesh, 0.8, title);
 
-          textMesh.position.set(0, -0.55, 0.01);
-          imageMesh.add(textMesh);
-
-          // imageMesh.scale.setScalar(1.5);
-
-          const entity = this.world.createTransformEntity(imageMesh)
+          const entity = this.world.createTransformEntity(framed)
             .addComponent(Movement, { speed: 0 })
             .addComponent(PunchAnyHand);
 
@@ -100,10 +101,30 @@ export class FlyingImageSystem extends createSystem(
         }
       );
     };
+    // ── Card mode ────────────────────────────────────────────────────────────
+    if (this.config.useCards.peek() === 1) {
+      const count = Math.min(this.config.poolSize.peek(), Math.max(registeredCardCount(), 1));
+      for (let i = 0; i < count; i++) {
+        const card = createRandomCard();
+        if (!card) break;
+        const root = card.create();
+        const framed = wrapWithSocialFrame(root, 0.9);
+        framed.userData._card = card as FlyingCardScene;
+        framed.userData._cardRoot = root; // card.update() needs the card's own root
+        framed.userData.startScale = this.startScale;
+        framed.userData.targetScale = this.targetScale;
+        framed.scale.setScalar(this.startScale);
+        this.world.createTransformEntity(framed)
+          .addComponent(Movement, { speed: 0 })
+          .addComponent(PunchAnyHand);
+      }
+      return; // skip Reddit fetch below
+    }
+
     //fatsquirrelhate
     //terriblefacebookmemes
     // Try fetch Reddit posts
-    fetch("/reddit?url=" + encodeURIComponent("https://www.reddit.com/r/fatsquirrelhate/new.json?limit=20"))
+    fetch("/reddit?url=" + encodeURIComponent("https://www.reddit.com/r/terriblefacebookmemes/new.json?limit=20"))
       .then(async (r) => {
         const text = await r.text();
         if (!text.trim().startsWith("{")) return null;
@@ -218,11 +239,23 @@ export class FlyingImageSystem extends createSystem(
 
 
   update(deltaTime: number) {
+    // Don't spawn until the demon exists (created by PhoneSystem after the phone is punched)
+    if (this.queries.demons.entities.size === 0) {
+      this.timeSinceLastSpawn = 0;
+      return;
+    }
+
     // spawn one projectile per 1 second
     this.timeSinceLastSpawn = (this.timeSinceLastSpawn || 0) + deltaTime;
     if (this.timeSinceLastSpawn > this.spawnTimeBetwen) {
       const entity = this.queries.inactive.entities.values().next().value;
-      if (entity) this.spawnProjectile(entity);
+      setTimeout(() => {
+        if (entity) this.spawnProjectile(entity);
+      }, 1300); // slight delay to ensure it’s fully initialized before activating
+      this.queries.demons?.entities.forEach((demon: any) => {
+        console.log("Setting demon animation to 'spell'");
+        demon.setValue(AnimationClip, "key", "spell");
+      });
       this.timeSinceLastSpawn = 0;
     }
 
@@ -235,6 +268,11 @@ export class FlyingImageSystem extends createSystem(
       const obj = entity.object3D;
       const speed = entity.getValue(Movement, 'speed');
       if (!speed) continue;
+
+      // --- Card animation (update card's own root, not the frame wrapper) ---
+      const _card = obj.userData._card as FlyingCardScene | undefined;
+      const _cardRoot = obj.userData._cardRoot as import("three").Object3D | undefined;
+      if (_card && _cardRoot) _card.update(_cardRoot, deltaTime);
 
       // --- Billboarding ---
       obj.lookAt(playerPos); // always face the player
@@ -265,51 +303,4 @@ export class FlyingImageSystem extends createSystem(
 
 
 
-}
-function createTextTexture(text: string) {
-  const planeWidth = 0.8;
-  const planeHeight = 0.25;
-  const fontSize = 70;
-
-  const canvasWidth = 512;
-  const canvasHeight = Math.floor((canvasWidth * planeHeight) / planeWidth);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = canvasWidth;
-  canvas.height = canvasHeight;
-
-  const ctx = canvas.getContext("2d")!;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // background
-  ctx.fillStyle = "rgb(255, 255, 255)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // text
-  ctx.fillStyle = "black";
-  ctx.font = `${Math.floor(fontSize * (canvas.height / 512))}px sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  // word wrap
-  const words = text.split(" ");
-  let line = "";
-  let y = canvas.height / 2 - 20;
-  const lineHeight = fontSize * (canvas.height / 512);
-
-  for (const word of words) {
-    const testLine = line + word + " ";
-    if (ctx.measureText(testLine).width > canvas.width - 40) {
-      ctx.fillText(line, canvas.width / 2, y);
-      line = word + " ";
-      y += lineHeight;
-    } else {
-      line = testLine;
-    }
-  }
-  ctx.fillText(line, canvas.width / 2, y);
-
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
 }
